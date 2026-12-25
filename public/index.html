@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lembar Komik</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Baca komik Pepper&amp;Carrot gratis dalam bahasa Indonesia.">
+<link rel="preconnect" href="https://www.peppercarrot.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#241610;--dim:#6d5a50;--line:#e6dbd4;--hero:#f47b2a;--heroink:#241610;--btn:#241610;--btnink:#fff;--mark:#a52a2a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17100d;--ink:#fbeee5;--dim:#bda89c;--line:#3b2c25;--hero:#7a3109;--heroink:#fff3ea;--btn:#ffa45e;--btnink:#241610;--mark:#ff9d7a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
+h1,h2,.logo{font-family:Grandstander,"Comic Sans MS",cursive;line-height:1.08;margin:0}
+button,input,select{font:inherit;color:inherit}
+button,.b{min-height:44px;border:0;border-radius:10px;padding:9px 18px;background:var(--btn);color:var(--btnink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.g{background:none;color:inherit;border:1.5px solid currentColor}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:18px}
+[hidden]{display:none!important}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding-block:18px 36px}
+.logo{grid-column:1/-1;font-weight:800;font-size:22px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:46ch;margin:12px 0 20px}
+.hero img{width:100%;aspect-ratio:1100/765;object-fit:cover;border-radius:14px;display:block;background:#0002}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding-block:26px 18px;align-items:center}
+.bar h2{font-size:28px;flex:1 1 200px}
+.bar input,.bar select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px}
+.bar input{flex:1 1 170px;max-width:300px}
+.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+#grid{list-style:none;margin:0;padding:0 0 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 20px}
+#grid li{position:relative}
+#grid a{color:inherit;text-decoration:none;display:block;border-radius:12px}
+#grid img{width:100%;aspect-ratio:1100/765;object-fit:cover;border-radius:12px;display:block;background:var(--line)}
+#grid b{display:block;margin-top:9px;font-size:17px;line-height:1.3;padding-right:46px}
+#grid small{color:var(--dim);font-size:14px}
+.p{height:4px;background:var(--line);border-radius:4px;margin-top:7px;overflow:hidden}.p i{display:block;height:100%;background:var(--mark)}
+.fav{position:absolute;right:0;bottom:4px;width:44px;padding:0;background:none;color:var(--mark)}
+.fav svg{width:24px;fill:none;stroke:currentColor;stroke-width:2}.fav[aria-pressed=true] svg{fill:currentColor}
+footer{border-top:1px solid var(--line);padding-block:22px 34px;color:var(--dim);font-size:14px}footer a{color:inherit}
+@media(max-width:700px){.hero .w{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:26px}.hero img{order:-1}.logo{order:-2}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}#grid b{font-size:15px;padding-right:38px}}
+/* pembaca */
+#read{background:#120d0b;color:#fbeee5;min-height:100vh}
+#read header,#read nav{position:sticky;z-index:2;background:#120d0bf2;display:flex;gap:8px;align-items:center;padding:8px 12px}
+#read header{top:0}#read nav{bottom:0;justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#read header b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#read button,#read .b{background:#33241d;color:#fbeee5;padding-inline:14px}
+#prog{position:absolute;left:0;bottom:0;height:3px;background:#ffa45e;width:0}
+#note{text-align:center;margin:0;padding:8px 16px;color:#d9c2b5}
+#pages{max-width:900px;margin:auto;min-height:80vh}
+#pages img{display:block;width:100%;background:#241914}
+#pages img.wait{aspect-ratio:992/1400}
+#pages.one{display:grid;place-items:center}
+#pages.one img{cursor:pointer}
+.err{padding:40px 18px;text-align:center}
+#pos{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="hero"><div class="w">
+    <div class="logo">Lembar Komik</div>
+    <div><h1 id="ht">Pepper&amp;Carrot</h1><p id="hd">Petualangan penyihir muda bernama Pepper dan kucingnya yang usil, Carrot. Gratis, lucu, dan aman untuk semua umur.</p><a class="b" id="hb" href="#baca-1">Mulai dari episode 1</a></div>
+    <img id="hi" alt="">
+  </div></div>
+  <main class="w">
+    <div class="bar"><h2>Semua episode</h2>
+      <input id="q" type="search" placeholder="Cari judul atau nomor" aria-label="Cari episode">
+      <select id="sort" aria-label="Urutan"><option value="new">Terbaru dulu</option><option value="old">Dari episode 1</option></select>
+      <select id="lang" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option></select>
+      <button class="g" id="onlyfav" aria-pressed="false">Favorit</button></div>
+    <ul id="grid"></ul>
+    <p id="empty" hidden>Tidak ada episode yang cocok.</p>
+  </main>
+  <footer><div class="w">Komik <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a> karya David Revoy, lisensi <a href="https://creativecommons.org/licenses/by/4.0/deed.id">CC BY 4.0</a>. Gambar dimuat dari situs resminya. Kredit penerjemah tersedia di halaman tiap episode.</div></footer>
+</div>
+<div id="read" hidden>
+  <header><a class="b" href="#" aria-label="Kembali ke daftar">Daftar</a><b id="rt"></b><button id="mode"></button><i id="prog"></i></header>
+  <p id="note" hidden></p>
+  <div id="pages"></div>
+  <p class="w" style="text-align:center;color:#d9c2b5;font-size:14px">Karya David Revoy, CC BY 4.0. <a id="src" style="color:inherit">Kredit lengkap dan penerjemah</a></p>
+  <nav><button id="prev">Sebelumnya</button><span id="pos"></span><button id="next">Berikutnya</button></nav>
+</div>
+<script>
+{
+// ===== SUMBER KOMIK. Ganti objek ini untuk memakai API lain yang berizin. =====
+const SITE='https://www.peppercarrot.com';
+const BACKUP=[{"name":"ep01_Potion-of-Flight","total_pages":4,"translated_languages":["id","en"]},{"name":"ep02_Rainbow-potions","total_pages":6,"translated_languages":["id","en"]},{"name":"ep03_The-secret-ingredients","total_pages":8,"translated_languages":["id","en"]},{"name":"ep04_Stroke-of-genius","total_pages":8,"translated_languages":["id","en"]},{"name":"ep05_Special-holiday-episode","total_pages":5,"translated_languages":["id","en"]},{"name":"ep06_The-Potion-Contest","total_pages":10,"translated_languages":["id","en"]},{"name":"ep07_The-Wish","total_pages":6,"translated_languages":["id","en"]},{"name":"ep08_Pepper-s-Birthday-Party","total_pages":7,"translated_languages":["id","en"]},{"name":"ep09_The-Remedy","total_pages":8,"translated_languages":["id","en"]},{"name":"ep10_Summer-Special","total_pages":6,"translated_languages":["id","en"]},{"name":"ep11_The-Witches-of-Chaosah","total_pages":7,"translated_languages":["id","en"]},{"name":"ep12_Autumn-Clearout","total_pages":8,"translated_languages":["id","en"]},{"name":"ep13_The-Pyjama-Party","total_pages":7,"translated_languages":["id","en"]},{"name":"ep14_The-Dragon-s-Tooth","total_pages":7,"translated_languages":["id","en"]},{"name":"ep15_The-Crystal-Ball","total_pages":9,"translated_languages":["id","en"]},{"name":"ep16_The-Sage-of-the-Mountain","total_pages":7,"translated_languages":["id","en"]},{"name":"ep17_A-Fresh-Start","total_pages":8,"translated_languages":["id","en"]},{"name":"ep18_The-Encounter","total_pages":8,"translated_languages":["id","en"]},{"name":"ep19_Pollution","total_pages":8,"translated_languages":["id","en"]},{"name":"ep20_The-Picnic","total_pages":7,"translated_languages":["id","en"]},{"name":"ep21_The-Magic-Contest","total_pages":8,"translated_languages":["id","en"]},{"name":"ep22_The-Voting-System","total_pages":11,"translated_languages":["id","en"]},{"name":"ep23_Take-a-Chance","total_pages":8,"translated_languages":["id","en"]},{"name":"ep24_The-Unity-Tree","total_pages":8,"translated_languages":["id","en"]},{"name":"ep25_There-are-no-Shortcuts","total_pages":10,"translated_languages":["id","en"]},{"name":"ep26_Books-Are-Great","total_pages":7,"translated_languages":["id","en"]},{"name":"ep27_Coriander-s-Invention","total_pages":7,"translated_languages":["id","en"]},{"name":"ep28_The-Festivities","total_pages":10,"translated_languages":["id","en"]},{"name":"ep29_Destroyer-of-Worlds","total_pages":9,"translated_languages":["id","en"]},{"name":"ep30_Need-a-Hug","total_pages":7,"translated_languages":["id","en"]},{"name":"ep31_The-Fight","total_pages":8,"translated_languages":["id","en"]},{"name":"ep32_The-Battlefield","total_pages":8,"translated_languages":["id","en"]},{"name":"ep33_Spell-of-War","total_pages":9,"translated_languages":["id","en"]},{"name":"ep34_The-Knighting-of-Shichimi","total_pages":11,"translated_languages":["id","en"]},{"name":"ep35_The-Reflection","total_pages":13,"translated_languages":["id","en"]},{"name":"ep36_The-Surprise-Attack","total_pages":16,"translated_languages":["id","en"]},{"name":"ep37_The-Tears-of-the-Phoenix","total_pages":9,"translated_languages":["id","en"]},{"name":"ep38_The-Healer","total_pages":9,"translated_languages":["id","en"]},{"name":"ep39_The-Tavern","total_pages":12,"translated_languages":["en"]}];
+const JUDUL=['Ramuan terbang','Ramuan pelangi','Bahan rahasia','Ramuan kecerdasan','Edisi spesial liburan','Perlombaan ramuan','Permintaan','Pesta ulang tahun Pepper','Pengobatan','Edisi spesial musim panas','Penyihir Chaosah','Bersih-bersih musim gugur','Pesta piyama','Gigi Naga','Bola Kristal','Si bijak dari pegunungan','Awal baru','Perjumpaan','Lingkungan','Piknik','Perlombaan sihir','Poin','Mengambil kesempatan','Pohon Persatuan','Tidak Ada Jalan Pintas','Buku Itu Berguna','Penemuan Coriander','Kemeriahan','Penghancur Dunia','Butuh Pelukan','Pertarungan','Medan Tempur','Mantra Perang','Pemberian Gelar Ksatria Shichimi','Refleksi','Serangan Kejutan','Air Mata Phoenix','Sang Dokter'];
+const source={
+  async list(){
+    let raw=BACKUP;
+    if(location.protocol.startsWith('http'))try{
+      const r=await fetch('/api/episodes');if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)raw=j}
+    }catch{}
+    return raw.filter(e=>/^ep\d+_[\w-]+$/.test(e.name)&&e.total_pages>0).map(e=>{
+      const no=+e.name.match(/\d+/)[0];
+      return{no,dir:e.name,pages:+e.total_pages,langs:e.translated_languages,en:e.name.replace(/^ep\d+_/,'').replace(/-s-/g,"'s ").replace(/-/g,' ')}
+    })
+  },
+  title:(e,l)=>l==='id'&&JUDUL[e.no-1]||e.en,
+  lang:(e,l)=>e.langs.includes(l)?l:'en',
+  // tanpa p = sampul
+  img:(e,l,p)=>`${SITE}/0_sources/${e.dir}/low-res/${l}_Pepper-and-Carrot_by-David-Revoy_E${pad(e.no)}${p==null?'':'P'+pad(p)}.jpg`,
+  link:(e,l)=>`${SITE}/${l}/webcomic/${e.dir}__sources.html`
+};
+// ==============================================================================
+const pad=n=>String(n).padStart(2,'0'),$=i=>document.getElementById(i);
+const S=Object.assign({lang:'id',sort:'new',mode:'scroll',fav:[],prog:{},last:0},(()=>{try{return JSON.parse(localStorage.lembar||'{}')}catch{return{}}})());
+const save=()=>{try{localStorage.lembar=JSON.stringify(S)}catch{}};
+let eps=[],cur=null,page=0,onlyFav=false,anchor=false;
+const T=e=>source.title(e,source.lang(e,S.lang)),cover=e=>source.img(e,source.lang(e,S.lang));
+
+function home(){
+  const last=eps.find(e=>e.no===S.last),h=last||eps[eps.length-1];
+  $('hi').src=cover(h);$('hi').alt='Sampul episode '+h.no;
+  if(last){const p=S.prog[last.no]||0,done=p>=last.pages,n=done&&eps.find(e=>e.no===last.no+1)||last;
+    $('hb').href='#baca-'+n.no;
+    $('hb').textContent=n!==last?`Lanjut ke episode ${n.no}`:done?`Baca lagi episode ${n.no}`:`Lanjutkan episode ${n.no}, halaman ${p}`;
+    $('hi').src=cover(n);$('hi').alt='Sampul episode '+n.no}
+  const q=$('q').value.trim().toLowerCase();
+  const L=eps.filter(e=>(!onlyFav||S.fav.includes(e.no))&&(!q||String(e.no)===q||(T(e)+' '+e.en).toLowerCase().includes(q)));
+  L.sort((a,b)=>S.sort==='new'?b.no-a.no:a.no-b.no);
+  $('grid').innerHTML=L.map(e=>{const p=S.prog[e.no],f=S.fav.includes(e.no);return`<li><a href="#baca-${e.no}"><img loading="lazy" alt="" src="${cover(e)}"><b>${T(e)}</b><small>Episode ${e.no}, ${e.pages} halaman${S.lang==='id'&&!e.langs.includes('id')?' (Inggris)':''}</small>${p!=null?`<div class="p"><i style="width:${p/e.pages*100}%"></i></div>`:''}</a><button class="fav" data-f="${e.no}" aria-pressed="${f}" aria-label="Favorit episode ${e.no}"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></li>`}).join('');
+  $('empty').hidden=!!L.length;
+}
+function mk(p){
+  const l=source.lang(cur,S.lang),i=new Image;i.className='wait';i.dataset.p=p;i.alt=`Halaman ${p}`;
+  if(S.mode==='scroll'&&Math.abs(p-page)>1)i.loading='lazy';
+  i.onload=()=>{i.classList.remove('wait');if(anchor)jump()};
+  i.onerror=()=>{
+    if(i.src.endsWith('.jpg')){i.src=i.src.replace(/jpg$/,'gif');return}
+    const d=document.createElement('div'),b=document.createElement('button');d.className='err';d.dataset.p=p;
+    d.textContent=`Halaman ${p} gagal dimuat. `;b.textContent='Coba lagi';b.onclick=()=>d.replaceWith(mk(p));d.append(b);i.replaceWith(d)};
+  i.src=source.img(cur,l,p);return i}
+const jump=()=>{const x=$('pages').querySelector(`[data-p="${page}"]`);if(x)scrollTo(0,page?x.getBoundingClientRect().top+scrollY-60:0)};
+function status(){
+  $('pos').textContent=`${page} / ${cur.pages}`;$('prog').style.width=page/cur.pages*100+'%';
+  const one=S.mode==='page',first=!eps.some(e=>e.no===cur.no-1),end=!eps.some(e=>e.no===cur.no+1);
+  $('prev').textContent=one&&page>0?'Sebelumnya':'Episode lalu';$('next').textContent=one&&page<cur.pages?'Berikutnya':'Episode lanjut';
+  $('prev').disabled=first&&!(one&&page>0);$('next').disabled=end&&!(one&&page<cur.pages);
+  S.prog[cur.no]=page;S.last=cur.no;save()}
+function draw(){
+  const one=S.mode==='page',P=$('pages');P.className=one?'one':'';$('mode').textContent=one?'Mode gulir':'Mode halaman';
+  P.replaceChildren(...(one?[mk(page)]:Array.from({length:cur.pages+1},(_,p)=>mk(p))));
+  if(one){scrollTo(0,0);if(page<cur.pages)new Image().src=source.img(cur,source.lang(cur,S.lang),page+1)}
+  else{anchor=page>0;jump()}
+  status()}
+function step(d){
+  if(S.mode==='page'&&page+d>=0&&page+d<=cur.pages){page+=d;draw();return}
+  if(eps.some(e=>e.no===cur.no+d))location.hash='baca-'+(cur.no+d)}
+function route(){
+  const m=location.hash.match(/^#baca-(\d+)$/);cur=m&&eps.find(e=>e.no===+m[1])||null;
+  $('home').hidden=!!cur;$('read').hidden=!cur;
+  if(!cur){document.title='Lembar Komik';home();scrollTo(0,0);return}
+  const l=source.lang(cur,S.lang);page=Math.min(S.prog[cur.no]||0,cur.pages);if(page>=cur.pages)page=0;
+  $('rt').textContent=`${cur.no}. ${T(cur)}`;document.title=T(cur)+' | Lembar Komik';$('src').href=source.link(cur,l);
+  $('note').hidden=l===S.lang;$('note').textContent='Episode ini belum diterjemahkan, jadi ditampilkan dalam bahasa Inggris.';
+  draw()}
+addEventListener('scroll',()=>{
+  if(!cur||S.mode!=='scroll'||anchor)return;
+  let p=0;for(const x of $('pages').children)if(x.getBoundingClientRect().top<innerHeight/2)p=+x.dataset.p;
+  if($('pages').getBoundingClientRect().bottom<innerHeight+20)p=cur.pages;
+  if(p!==page){page=p;status()}},{passive:true});
+for(const t of['wheel','touchstart','keydown','pointerdown'])addEventListener(t,()=>anchor=false,{passive:true});
+addEventListener('keydown',e=>{if(!cur||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')location.hash=''});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('mode').onclick=()=>{S.mode=S.mode==='page'?'scroll':'page';draw()};
+$('pages').onclick=e=>{if(S.mode==='page'&&e.target.tagName==='IMG')step(e.clientX<innerWidth/3?-1:1)};
+$('grid').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const n=+b.dataset.f;S.fav=S.fav.includes(n)?S.fav.filter(x=>x!==n):[...S.fav,n];save();home()};
+$('q').oninput=home;
+$('sort').value=S.sort;$('sort').onchange=e=>{S.sort=e.target.value;save();home()};
+$('lang').value=S.lang;$('lang').onchange=e=>{S.lang=e.target.value;save();home()};
+$('onlyfav').onclick=e=>{onlyFav=!onlyFav;e.target.classList.toggle('on',onlyFav);e.target.setAttribute('aria-pressed',onlyFav);home()};
+addEventListener('hashchange',route);
+source.list().then(l=>{eps=l;route()});
+}
+</script>
+</body>
+</html>
